@@ -1,4 +1,4 @@
-This page contains in-depth explanations of the command-line arguments, and how to use them.
+This page contains in-depth explanations of how the command-line arguments work, how to use them, and in some cases the source code relating to the argument.
 
 <h2>The SOURCE and TARGET arguments</h2>
 
