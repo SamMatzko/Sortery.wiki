@@ -2,7 +2,7 @@ This page contains in-depth explanations of how the command-line arguments work,
 
 <h2>The SOURCE and TARGET arguments</h2>
 
-The `SOURCE` and `TARGET` arguments make up the base of all Sortery functionality, and are thus required. They are the two directories used in sorting. It depends on the arguments/flags you use, but generally, `SOURCE` is where the files-to-be-sorted are contained, and `TARGET` is the directory into which files are sorted.
+The `SOURCE` and `TARGET` arguments make up the base of all Sortery functionality, and are thus required. They are the two directories used in sorting. It depends on the arguments/flags you use, but generally, `SOURCE` is where the files-to-be-sorted are contained, and `TARGET` is the directory into which files are sorted. If either of `SOURCE` or `TARGET` is a path that doesn't exist, Sortery will print an error message for each path and exit without executing the sort.
 
 <h2>The extract flag (-e, --extract)</h2>
 
