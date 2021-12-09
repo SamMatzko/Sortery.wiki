@@ -24,7 +24,7 @@ source/
 If we want to move everything from `source/` to `target/`, we would use the `extract` flag:
 
 ```
-sortery source/ target/ -e
+sortery -e source/ target/
 ```
 
 Sortery automatically detects if `TARGET` is inside `SOURCE`, and if it is, does not sort it. Now, `source/` should look like this:
@@ -42,71 +42,44 @@ source/
 
 </details>
 
-Here is the code for the `extract` flag, contained in `src/tools.rs`.
+<h2>The sort by date flag (--by-date)</h2>
+
+The `--by-date` flag sorts all files in `SOURCE` by date into `TARGET`, renaming the files according to their creation date and time and creating the necessary directories along the way. `SOURCE` and `TARGET` cannot be inside each other, although I may change that later on. Here is how you would use it:
+
+```
+sortery --by-date source/ target/
+```
+
+Assuming we have this directory structure:
 
 <details><summary>show</summary>
 
-```rust
-pub fn extract(source: &Path, target: &Path) {
-    // Extract the contents of SOURCE to TARGET
-
-    // The number of items we have moved
-    let mut items_moved = 0;
-
-    // Count the number of items we are going to move
-    let mut items_to_move = 0;
-    for entry in source.read_dir().expect("Failed to read dir") {
-
-        // The entry path
-        let entry = entry.expect("Failed to get dir entry.");
-        let old_path = entry.path();
-
-        // Make sure that the path being moved is not the source or target
-        if old_path == source || old_path == target { continue }
-
-        items_to_move += 1;
-    }
-
-    // The progress bar
-    let progress_bar = ProgressBar {
-        completed_message: String::from("Completed."),
-        message: String::from("Extracting..."),
-        total: items_to_move,
-    };
-
-    // Move each entry (file or directory) in the directory
-    for entry in source.read_dir().expect("Failed to read dir.") {
-
-        // The entry path
-        let entry = entry.expect("Failed to get dir entry.");
-        let old_path = entry.path();
-
-        // Calculate the new path for the entry
-        let new_path = target.join(old_path.file_name().unwrap());
-
-        // Make sure that the path being moved is not the source or target
-        if old_path == source || old_path == target { continue }
-
-        // Move the path
-        // println!("Moving {} to {}...", &old_path.display(), &new_path.display());
-        fs::rename(old_path.display().to_string(), new_path.display().to_string())
-            .expect(
-                &error_messages::PathMoveFailedError {
-                    source: &old_path,
-                    target: &new_path,
-                }.to_string()
-            );
-        
-        // Add to the count of items moved
-        items_moved += 1;
-
-        // Show the progress
-        progress_bar.set_progress(items_moved);
-    }
-    // Show success status
-    progress_bar.complete();
-    println!("Successfully moved {} items to {}.", items_moved, target.display());
-}
+```
+source/
+- file1
+- file2
+- file3
+target/
 ```
 
 </details>
+
+Where `file1` was created on Jun 1, 2021 at 3:05 PM, `file2` was created on August 17, 2017 at 8:57 AM, and `file3` was created on January 8, 2021 at 12:16 PM. Running the above command sorts `file1` and `file2` into year and month directories; the year directories named in `yyyy` format and the month directories in `mm` format. If any year or month directory already exists, the files are just moved inside it.
+
+Here is the resulting directory:
+
+<details><summary>show</summary>
+
+```
+source/
+target/
+- 2017/
+- - 2017-08-17 8h57m0s. <-- this used to be file2
+- 2021/
+- - 2021-01-08 12h16m0s. <-- this used to be file3
+- - 2021-06-01 15h05m0s. <-- this used to be file1
+```
+
+</display>
+
+More specific and customizable date sorting and naming will be coming soon.
