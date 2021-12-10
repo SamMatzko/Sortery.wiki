@@ -42,44 +42,12 @@ source/
 
 </details>
 
-<h2>The sort by date flag (--by-date)</h2>
+<h2>The sort command</h2>
 
-The `--by-date` flag sorts all files in `SOURCE` by date into `TARGET`, renaming the files according to their creation date and time and creating the necessary directories along the way. `SOURCE` and `TARGET` cannot be inside each other, although I may change that later on. Here is how you would use it:
-
-```
-sortery --by-date source/ target/
-```
-
-Assuming we have this directory structure:
-
-<details><summary>show</summary>
+The `sort` command has replaced the sort-by-date flag, and supports more advanced options, which you can read about on the [`sort` command page](). Basic usage still applies when using it; you must pass the `SOURCE` and `TARGET` arguments to `sortery`. Here is the most basic `sort` command:
 
 ```
-source/
-- file1
-- file2
-- file3
-target/
+sortery /home/user/dir1 /home/user/dir2 sort
 ```
 
-</details>
-
-Where `file1` was created on Jun 1, 2021 at 3:05 PM, `file2` was created on August 17, 2017 at 8:57 AM, and `file3` was created on January 8, 2021 at 12:16 PM. Running the above command sorts `file1` and `file2` into year and month directories; the year directories named in `yyyy` format and the month directories in `mm` format. If any year or month directory already exists, the files are just moved inside it.
-
-Here is the resulting directory:
-
-<details><summary>show</summary>
-
-```
-source/
-target/
-- 2017/
-- - 2017-08-17 8h57m0s. <-- this used to be file2
-- 2021/
-- - 2021-01-08 12h16m0s. <-- this used to be file3
-- - 2021-06-01 15h05m0s. <-- this used to be file1
-```
-
-</display>
-
-More specific and customizable date sorting and naming will be coming soon.
+This does the same thing as the old sort-by-date flag; it sorts the files into year and month directories, renaming them according to their creation date in the format `yyyy-mm-dd HHhMMmSSs`, and adding sequential numbers to files whose names are already taken by other files.
