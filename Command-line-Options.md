@@ -44,7 +44,7 @@ source/
 
 <h2>The sort command</h2>
 
-The `sort` command has replaced the sort-by-date flag, and supports more advanced options, which you can read about on the [`sort` command page](). Basic usage still applies when using it; you must pass the `SOURCE` and `TARGET` arguments to `sortery`. Here is the most basic `sort` command:
+The `sort` command has replaced the sort-by-date flag, and supports more advanced options, which you can read about on the [`sort` command page](https://github.com/SamMatzko/Sortery/wiki/The-sort-Command). Basic usage still applies when using it; you must pass the `SOURCE` and `TARGET` arguments to `sortery`. Here is the most basic `sort` command:
 
 ```
 sortery /home/user/dir1 /home/user/dir2 sort
