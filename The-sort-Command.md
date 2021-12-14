@@ -24,4 +24,4 @@ This option takes a string argument of any file-type extensions to exclude from 
 
 <h2>The Only Type Option (-o, --only-type)</h2>
 
-This option functions the same as the `exclude-type` option, except instead of excluding the files types, it makes them exclusive. That means that the file types passed to `only-type` and ***only those file types*** will be sorted. All other file types will be ignored. Note that the `exclude-type` and `only-type` options cannot be used together.
+This option functions the same as the `exclude-type` option, except instead of excluding the files types, it makes them exclusive. That means that the file types passed to `only-type` and ***only those file types*** will be sorted. All other file types will be ignored. Note that the `exclude-type` and `only-type` options cannot be used together. If they are, the `only-type` option will override the `exclude-type` option, and it will have no effect.
