@@ -12,7 +12,7 @@ The `config file` argument takes a path to a json file of a specific format, to 
 sortery source/ target/ --config-file="/home/user/config.json"
 ```
 
-For information on the JSON config file format, see the [JSON config page]().
+For information on the JSON config file format, see the [JSON config page](https://github.com/SamMatzko/Sortery/wiki/JSON-Configuration-Options).
 
 Note that this option overrides the `sort` command, meaning that if `config-file` is passed, the `sort` command doesn't effect the sorting.
 
