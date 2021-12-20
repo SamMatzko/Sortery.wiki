@@ -1,8 +1,20 @@
-This page contains in-depth explanations of how the command-line arguments work, how to use them, and in some cases the source code relating to the argument.
+This page contains in-depth explanations of how the command-line arguments work, and how to use them.
 
 <h2>The SOURCE and TARGET arguments</h2>
 
 The `SOURCE` and `TARGET` arguments make up the base of all Sortery functionality, and are thus required. They are the two directories used in sorting. It depends on the arguments/flags you use, but generally, `SOURCE` is where the files-to-be-sorted are contained, and `TARGET` is the directory into which files are sorted. If either of `SOURCE` or `TARGET` is a path that doesn't exist, Sortery will print an error message for each path and exit without executing the sort.
+
+<h2>The config file option (-c, --config-file</h2>
+
+The `config file` argument takes a path to a json file of a specific format, to be used instead of the usual arguments passed to the `sort` subcommand. The `SOURCE` and `TARGET` arguments are still required when using `config-file`, as they are not included in the JSON config file. Here is a usage example:
+
+```
+sortery source/ target/ --config-file="/home/user/config.json"
+```
+
+For information on the JSON config file format, see the [JSON config page]().
+
+Note that this option overrides the `sort` command, meaning that if `config-file` is passed, the `sort` command doesn't effect the sorting.
 
 <h2>The extract flag (-e, --extract)</h2>
 
