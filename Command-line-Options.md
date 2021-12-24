@@ -16,6 +16,16 @@ For information on the JSON config file format, see the [JSON config page](https
 
 Note that this option overrides the `sort` command, meaning that if `config-file` is passed, the `sort` command doesn't effect the sorting.
 
+<h2>The dry run flag (-d, --dry-run)</h2>
+
+The `dry-run` flag runs the sorting algorithm without actually sorting, and outputs the intended sort for each file so the user can preview the sort. The output for each file will look like:
+
+```
+Sorting /path/to/old/file to /path/to/new/file.
+```
+
+The old path will be green, and the new path will be red.
+
 <h2>The extract flag (-e, --extract)</h2>
 
 The `extract` flag tells Sortery to move everything from `SOURCE` into `TARGET`, while maintaining subdirectory structure. For example: we have a directory with a structure that looks like this:
